@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이모지 짝 맞추기</title>
+<style>
+  :root {
+    --pink: #ffc9de;
+    --mint: #c8f0e2;
+    --lavender: #e2d6fb;
+    --text: #5b4a6f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, #fff0f6, #f3efff 50%, #edfbf6);
+  }
+  main { width: 100%; max-width: 480px; text-align: center; }
+  h1 { font-size: clamp(24px, 6vw, 32px); }
+  .stats { display: flex; justify-content: center; gap: 10px; margin: 18px 0; }
+  .pill {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #fff;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 3px 10px rgb(91 74 111 / .08);
+  }
+  .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 2.5vw, 12px); }
+  .card {
+    position: relative;
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 20px;
+    background: none;
+    cursor: pointer;
+    perspective: 600px;
+  }
+  .card:focus-visible { outline: 3px solid #a98ce8; outline-offset: 2px; }
+  .inner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform .4s;
+  }
+  .card.open .inner { transform: rotateY(180deg); }
+  .face {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    backface-visibility: hidden;
+    font-size: clamp(28px, 9vw, 48px);
+    box-shadow: 0 5px 14px rgb(91 74 111 / .12);
+  }
+  .back { background: linear-gradient(145deg, var(--pink), var(--lavender)); }
+  .front { background: #fff; transform: rotateY(180deg); }
+  .card.matched { cursor: default; animation: pop .5s; }
+  .card.matched .front { background: var(--mint); }
+  @keyframes pop { 45% { transform: scale(1.12); } }
+  .btn {
+    margin-top: 22px;
+    padding: 12px 26px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--lavender);
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { filter: brightness(.96); }
+  .summary { min-height: 1.5em; margin-top: 16px; font-weight: 600; line-height: 1.5; }
+  @media (prefers-reduced-motion: reduce) {
+    .inner { transition: none; }
+    .card.matched { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <main>
+    <h1>🌷 이모지 짝 맞추기</h1>
+    <div class="stats">
+      <span class="pill">⏱️ <span id="time">0</span>초</span>
+      <span class="pill">🎯 <span id="moves">0</span>번</span>
+    </div>
+    <div class="board" id="board"></div>
+    <p class="summary" id="summary" role="status"></p>
+    <button class="btn" id="reset">🔄 다시 하기</button>
+    <button class="btn" id="mute">🔊 소리 켜짐</button>
+  </main>
+
+<script>
+  const EMOJIS = ['🐶','🐱','🐰','🐻','🐼','🦊','🐸','🐥'];
+  const $ = id => document.getElementById(id);
+  let first, locked, moves, matched, startTime, timer, pending;
+
+  let audio, muted = false;
+  const SOUNDS = {
+    flip:  { notes: [660], gap: 0, len: .09, type: 'sine' },
+    match: { notes: [659, 988], gap: .1, len: .2, type: 'triangle' },
+    miss:  { notes: [330, 247], gap: .12, len: .2, type: 'sine' },
+    win:   { notes: [523, 659, 784, 1047], gap: .13, len: .32, type: 'triangle' },
+  };
+  function play(name) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (muted || !Ctx) return;
+    audio ??= new Ctx();
+    if (audio.state === 'suspended') audio.resume();
+    const { notes, gap, len, type } = SOUNDS[name];
+    notes.forEach((freq, i) => {
+      const t = audio.currentTime + i * gap;
+      const osc = audio.createOscillator(), vol = audio.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      vol.gain.setValueAtTime(.0001, t);
+      vol.gain.exponentialRampToValueAtTime(.15, t + .015);
+      vol.gain.exponentialRampToValueAtTime(.0001, t + len);
+      osc.connect(vol).connect(audio.destination);
+      osc.start(t);
+      osc.stop(t + len);
+    });
+  }
+
+  function reset() {
+    clearInterval(timer);
+    clearTimeout(pending);
+    first = timer = pending = startTime = null;
+    locked = false;
+    moves = matched = 0;
+    $('time').textContent = $('moves').textContent = 0;
+    $('summary').textContent = '';
+
+    const deck = [...EMOJIS, ...EMOJIS];
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    $('board').replaceChildren(...deck.map((emoji, i) => {
+      const card = document.createElement('button');
+      card.className = 'card';
+      card.dataset.emoji = emoji;
+      card.setAttribute('aria-label', `${i + 1}번 카드, 뒷면`);
+      card.innerHTML = `<span class="inner"><span class="face back">✨</span><span class="face front">${emoji}</span></span>`;
+      card.onclick = () => flip(card, i);
+      return card;
+    }));
+  }
+
+  function setOpen(card, open) {
+    card.classList.toggle('open', open);
+    const n = [...$('board').children].indexOf(card) + 1;
+    card.setAttribute('aria-label', `${n}번 카드, ${open ? card.dataset.emoji : '뒷면'}`);
+  }
+
+  function elapsed() { return Math.floor((Date.now() - startTime) / 1000); }
+
+  function flip(card) {
+    if (locked || card.classList.contains('open')) return;
+    if (!startTime) {
+      startTime = Date.now();
+      timer = setInterval(() => $('time').textContent = elapsed(), 200);
+    }
+    setOpen(card, true);
+    if (!first) { first = card; play('flip'); return; }
+
+    const a = first;
+    first = null;
+    $('moves').textContent = ++moves;
+
+    if (a.dataset.emoji === card.dataset.emoji) {
+      a.classList.add('matched');
+      card.classList.add('matched');
+      play(++matched === EMOJIS.length ? 'win' : 'match');
+      if (matched === EMOJIS.length) {
+        clearInterval(timer);
+        $('time').textContent = elapsed();
+        $('summary').textContent = `🎉 다 맞췄어요! ⏱️ ${elapsed()}초 · 🎯 ${moves}번`;
+      }
+    } else {
+      locked = true;
+      play('miss');
+      pending = setTimeout(() => {
+        setOpen(a, false);
+        setOpen(card, false);
+        locked = false;
+      }, 800);
+    }
+  }
+
+  $('reset').onclick = reset;
+  $('mute').onclick = () => {
+    muted = !muted;
+    if (audio) muted ? audio.suspend() : audio.resume();
+    $('mute').textContent = muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐';
+  };
+  reset();
+</script>
+</body>
+</html>

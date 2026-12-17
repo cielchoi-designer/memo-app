@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메모 — Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-primary: #3182f6;
+  --surface-page: #f2f4f6;
+  --surface-card: #ffffff;
+  --text-primary: #191f28;
+  --text-secondary: #4e5968;
+  --text-muted: #8b95a1;
+  --text-on-primary: #ffffff;
+  --blue: #3182f6;   --blue-soft: #e8f3ff;
+  --green: #12a150;  --green-soft: #e3f8ec;
+  --orange: #f76808; --orange-soft: #fff1e5;
+  --pink: #e5397a;   --pink-soft: #ffeaf1;
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: "Noto Sans KR", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.screen {
+  max-width: 390px;
+  min-height: 844px;
+  min-height: max(844px, 100dvh);
+  margin: 0 auto;
+  padding: 64px 16px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.main { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+.header { display: flex; flex-direction: column; gap: 8px; padding: 0 8px; }
+.date { font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: -0.2px; color: var(--text-muted); }
+h1 { font-size: 28px; line-height: 38px; font-weight: 700; letter-spacing: -0.8px; }
+h1 em { font-style: normal; color: var(--color-primary); }
+
+.filter { display: flex; gap: 8px; padding: 0 4px; overflow-x: auto; scrollbar-width: none; }
+.chip {
+  flex: none;
+  height: 36px;
+  padding: 0 16.4px; /* Figma는 글자 폭을 정수로 올림: 칩 폭 60/60/60/87에 맞춤 */
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  font: 700 15px/22px "Noto Sans KR", sans-serif;
+  letter-spacing: -0.2px;
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--color-primary); color: var(--text-on-primary); }
+
+.card { background: var(--surface-card); border-radius: 24px; padding: 8px 0; }
+.card-header {
+  height: 40px;
+  padding: 12px 16px 4px 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.card-header h2 { flex: 1; font-size: 15px; line-height: 22px; font-weight: 700; letter-spacing: -0.2px; }
+.more {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: -0.2px;
+  text-decoration: none;
+}
+svg { display: block; flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+
+ul { list-style: none; padding: 0; }
+.memo {
+  height: 72px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.tile {
+  width: 44px; height: 44px;
+  flex: none;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+.tile.blue   { background: var(--blue-soft);   color: var(--blue); }
+.tile.green  { background: var(--green-soft);  color: var(--green); }
+.tile.orange { background: var(--orange-soft); color: var(--orange); }
+.tile.pink   { background: var(--pink-soft);   color: var(--pink); }
+.memo-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.memo-content h3 { font-size: 17px; line-height: 24px; font-weight: 700; letter-spacing: -0.3px; }
+.memo-content p {
+  font-size: 14px; line-height: 20px; letter-spacing: -0.1px; color: var(--text-secondary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.memo time { flex: none; width: 24px; white-space: nowrap; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--text-muted); }
+
+.button {
+  height: 56px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--color-primary);
+  color: var(--text-on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 700 17px/24px "Noto Sans KR", sans-serif;
+  letter-spacing: -0.2px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="note" viewBox="0 0 22 22">
+    <path d="M6.41667 3.66666H12.8333L16.5 7.33332V18.3333H6.41667V3.66666Z"/>
+    <path d="M12.8333 3.66666V7.33332H16.5M9.16667 11H13.75M9.16667 14.6667H13.75"/>
+  </symbol>
+</svg>
+
+<div class="screen">
+  <main class="main">
+    <header class="header">
+      <p class="date">10월 30일 금요일</p>
+      <h1>오늘까지 메모를<br><em>128개</em> 남겼어요</h1>
+    </header>
+
+    <nav class="filter" aria-label="메모 필터">
+      <button class="chip" type="button" aria-pressed="true">전체</button>
+      <button class="chip" type="button" aria-pressed="false">업무</button>
+      <button class="chip" type="button" aria-pressed="false">개인</button>
+      <button class="chip" type="button" aria-pressed="false">아이디어</button>
+    </nav>
+
+    <section class="card">
+      <div class="card-header">
+        <svg width="16" height="16" viewBox="0 0 16 16" stroke-width="1.33333" style="color:var(--color-primary)" aria-hidden="true">
+          <path d="M6 2.33334H10L9.4 5.80001L11.3333 8.00001H4.66667L6.6 5.80001L6 2.33334Z"/><path d="M8 8V13.3333"/>
+        </svg>
+        <h2>고정한 메모</h2>
+      </div>
+      <ul>
+        <li class="memo">
+          <span class="tile blue"><svg width="22" height="22" stroke-width="1.83333" aria-hidden="true"><use href="#note"/></svg></span>
+          <div class="memo-content"><h3>디자인 리뷰 회의록</h3><p>검수 기준과 다음 할 일 정리</p></div>
+          <time>오늘</time>
+        </li>
+        <li class="memo">
+          <span class="tile green"><svg width="22" height="22" stroke-width="1.83333" aria-hidden="true"><use href="#note"/></svg></span>
+          <div class="memo-content"><h3>주말 등산 준비</h3><p>물 두 병, 간식, 바람막이 챙기기</p></div>
+          <time>어제</time>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>최근 메모</h2>
+        <a class="more" href="#">전체 보기
+          <svg width="16" height="16" viewBox="0 0 16 16" stroke-width="1.33333" aria-hidden="true"><path d="M6 4L10 8L6 12"/></svg>
+        </a>
+      </div>
+      <ul>
+        <li class="memo">
+          <span class="tile pink"><svg width="22" height="22" stroke-width="1.83333" aria-hidden="true"><use href="#note"/></svg></span>
+          <div class="memo-content"><h3>장보기 목록</h3><p>우유, 계란, 사과, 커피 원두, 두부 한 모, 대파 한 단, 양파 세 개, 방울토마토 한 팩, 그릭 요거트, 통밀 식빵, 올리브 오일, 주방 세제, 키친타월. 퇴근길에 마트 들러서 사고 할인하는 과일이 있으면 같이 담아 오기</p></div>
+          <time>오늘</time>
+        </li>
+        <li class="memo">
+          <span class="tile orange"><svg width="22" height="22" stroke-width="1.83333" aria-hidden="true"><use href="#note"/></svg></span>
+          <div class="memo-content"><h3>앱 아이콘 아이디어</h3><p>메모지 모서리가 접힌 모양</p></div>
+          <time>오늘</time>
+        </li>
+        <li class="memo">
+          <span class="tile green"><svg width="22" height="22" stroke-width="1.83333" aria-hidden="true"><use href="#note"/></svg></span>
+          <div class="memo-content"><h3>읽을 책</h3><p>디자인 시스템 책 두 권</p></div>
+          <time>어제</time>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <button class="button" type="button">
+    <svg width="20" height="20" viewBox="0 0 20 20" stroke-width="1.66667" aria-hidden="true"><path d="M10 4.16669V15.8334M4.16667 10H15.8333"/></svg>
+    새 메모 쓰기
+  </button>
+</div>
+</body>
+</html>

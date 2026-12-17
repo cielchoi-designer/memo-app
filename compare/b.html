@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>홈</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  :root { --blue: #3182f6; --ink: #191f28; --sub: #4e5968; --muted: #8b95a1; --bg: #f2f4f6; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Noto Sans KR', sans-serif; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; }
+  img { display: block; }
+  .screen { max-width: 390px; min-height: 844px; margin: 0 auto; padding: 64px 16px 34px; }
+  header { padding: 0 8px; }
+  .date { font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: -.2px; color: var(--muted); }
+  h1 { margin-top: 8px; font-size: 28px; line-height: 38px; font-weight: 700; letter-spacing: -.8px; }
+  h1 em { font-style: normal; color: var(--blue); }
+  .chips { display: flex; gap: 8px; margin: 16px -16px 0; padding: 0 20px; overflow-x: auto; scrollbar-width: none; }
+  .chip { flex: none; height: 36px; padding: 0 16px; min-width: 60px; border-radius: 999px; background: #fff; color: var(--sub); font-size: 15px; line-height: 22px; font-weight: 700; letter-spacing: -.2px; text-align: left; }
+  .chip:last-child { width: 87px; }
+  .chip[aria-pressed=true] { background: var(--blue); color: #fff; }
+  .card { background: #fff; border-radius: 24px; padding: 21px 20px 0; }
+  .pinned { height: 200px; margin-top: 16px; }
+  .recent { height: 272px; margin-top: 16px; }
+  .head { display: flex; align-items: center; height: 22px; margin-bottom: 17px; font-size: 15px; letter-spacing: -.2px; }
+  .head h2 { font-size: 15px; line-height: 22px; font-weight: 700; }
+  .pinned .head img { margin-right: 4px; }
+  .more { margin-left: auto; margin-right: -4px; position: relative; width: 78px; height: 22px; text-align: left; font-weight: 500 !important; line-height: 22px; color: var(--muted) !important; white-space: nowrap; }
+  .more img { position: absolute; left: 62px; top: 3px; }
+  .row { display: flex; width: 100%; height: 48px; position: relative; text-align: left; }
+  .row + .row { margin-top: 24px; }
+  .thumb { width: 44px; height: 44px; margin-top: 2px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+  .text { flex: 1; min-width: 0; margin: 0 40px 0 16px; display: flex; flex-direction: column; white-space: nowrap; }
+  .text b { font-size: 17px; line-height: 24px; letter-spacing: -.3px; margin-bottom: 4px; }
+  .text span { font-size: 14px; line-height: 20px; letter-spacing: -.1px; color: var(--sub); overflow: hidden; text-overflow: ellipsis; }
+  time { position: absolute; left: 294px; top: 15px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .cta { position: relative; display: block; width: 100%; height: 56px; margin-top: 28px; border-radius: 16px; background: var(--blue); }
+  .cta img { position: absolute; left: calc(50% - 56.5px); top: 18px; }
+  .cta span { position: absolute; left: calc(50% - 28.5px); top: 16px; color: #fff; font-size: 17px; line-height: 24px; font-weight: 700; letter-spacing: -.2px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main class="screen">
+  <header>
+    <p class="date">10월 30일 금요일</p>
+    <h1>오늘까지 메모를<br><em>128개</em> 남겼어요</h1>
+  </header>
+  <nav class="chips" aria-label="카테고리">
+    <button class="chip" type="button" aria-pressed="true">전체</button>
+    <button class="chip" type="button" aria-pressed="false">업무</button>
+    <button class="chip" type="button" aria-pressed="false">개인</button>
+    <button class="chip" type="button" aria-pressed="false">아이디어</button>
+  </nav>
+  <section class="card pinned">
+    <div class="head"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJGcmFtZSAzMCI+CjxwYXRoIGlkPSJTaGFwZSIgZD0iTTYgMi4zMzMzM0gxMEw5LjQgNS44TDExLjMzMzMgOEg0LjY2NjY3TDYuNiA1LjhMNiAyLjMzMzMzWiIgc3Ryb2tlLXdpZHRoPSIxLjMzMzMzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iIzMxODJGNiIvPgo8cGF0aCBpZD0iU2hhcGVfMiIgZD0iTTggOFYxMy4zMzMzIiBzdHJva2Utd2lkdGg9IjEuMzMzMzMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjMzE4MkY2Ii8+CjwvZz4KPC9zdmc+Cg==" alt=""><h2>고정한 메모</h2></div>
+      <button class="row" type="button">
+        <span class="thumb" style="background:#e8f3ff"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiB2aWV3Qm94PSIwIDAgMjIgMjIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJGcmFtZSAzMSI+CjxwYXRoIGlkPSJTaGFwZSIgZD0iTTYuNDE2NjcgMy42NjY2N0gxMi44MzMzTDE2LjUgNy4zMzMzM1YxOC4zMzMzSDYuNDE2NjdWMy42NjY2N1oiIHN0cm9rZS13aWR0aD0iMS44MzMzMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMzMTgyRjYiLz4KPHBhdGggaWQ9IlNoYXBlXzIiIGQ9Ik0xMi44MzMzIDMuNjY2NjdWNy4zMzMzM0gxNi41TTkuMTY2NjcgMTFIMTMuNzVNOS4xNjY2NyAxNC42NjY3SDEzLjc1IiBzdHJva2Utd2lkdGg9IjEuODMzMzMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjMzE4MkY2Ii8+CjwvZz4KPC9zdmc+Cg==" alt=""></span>
+        <span class="text"><b>디자인 리뷰 회의록</b><span>검수 기준과 다음 할 일 정리</span></span>
+        <time>오늘</time>
+      </button>
+      <button class="row" type="button">
+        <span class="thumb" style="background:#e3f8ec"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiB2aWV3Qm94PSIwIDAgMjIgMjIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJGcmFtZSAzMiI+CjxwYXRoIGlkPSJTaGFwZSIgZD0iTTYuNDE2NjcgMy42NjY2N0gxMi44MzMzTDE2LjUgNy4zMzMzM1YxOC4zMzMzSDYuNDE2NjdWMy42NjY2N1oiIHN0cm9rZS13aWR0aD0iMS44MzMzMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMxMkExNTAiLz4KPHBhdGggaWQ9IlNoYXBlXzIiIGQ9Ik0xMi44MzMzIDMuNjY2NjdWNy4zMzMzM0gxNi41TTkuMTY2NjcgMTFIMTMuNzVNOS4xNjY2NyAxNC42NjY3SDEzLjc1IiBzdHJva2Utd2lkdGg9IjEuODMzMzMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjMTJBMTUwIi8+CjwvZz4KPC9zdmc+Cg==" alt=""></span>
+        <span class="text"><b>주말 등산 준비</b><span>물 두 병, 간식, 바람막이 챙기기</span></span>
+        <time>어제</time>
+      </button>
+  </section>
+  <section class="card recent">
+    <div class="head"><h2>최근 메모</h2><button class="more" type="button">전체 보기<img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJGcmFtZSAzMyI+CjxwYXRoIGlkPSJTaGFwZSIgZD0iTTYgNEwxMCA4TDYgMTIiIHN0cm9rZS13aWR0aD0iMS4zMzMzMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiM4Qjk1QTEiLz4KPC9nPgo8L3N2Zz4K" alt=""></button></div>
+      <button class="row" type="button">
+        <span class="thumb" style="background:#ffeaf1"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiB2aWV3Qm94PSIwIDAgMjIgMjIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJGcmFtZSAzNCI+CjxwYXRoIGlkPSJTaGFwZSIgZD0iTTYuNDE2NjcgMy42NjY2N0gxMi44MzMzTDE2LjUgNy4zMzMzM1YxOC4zMzMzSDYuNDE2NjdWMy42NjY2N1oiIHN0cm9rZS13aWR0aD0iMS44MzMzMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiNFNTM5N0EiLz4KPHBhdGggaWQ9IlNoYXBlXzIiIGQ9Ik0xMi44MzMzIDMuNjY2NjdWNy4zMzMzM0gxNi41TTkuMTY2NjcgMTFIMTMuNzVNOS4xNjY2NyAxNC42NjY3SDEzLjc1IiBzdHJva2Utd2lkdGg9IjEuODMzMzMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjRTUzOTdBIi8+CjwvZz4KPC9zdmc+Cg==" alt=""></span>
+        <span class="text"><b>장보기 목록</b><span>우유, 계란, 사과, 커피 원두, 두부 한 모, 대파 한 단, 양파 세 개, 방울토마토 한 팩, 그릭 요거트, 통밀 식빵, 올리브 오일, 주방 세제, 키친타월. 퇴근길에 마트 들러서 사고 할인하는 과일이 있으면 같이 담아 오기</span></span>
+        <time>오늘</time>
+      </button>
+      <button class="row" type="button">
+        <span class="thumb" style="background:#fff1e5"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiB2aWV3Qm94PSIwIDAgMjIgMjIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJGcmFtZSAzNSI+CjxwYXRoIGlkPSJTaGFwZSIgZD0iTTYuNDE2NjcgMy42NjY2N0gxMi44MzMzTDE2LjUgNy4zMzMzM1YxOC4zMzMzSDYuNDE2NjdWMy42NjY2N1oiIHN0cm9rZS13aWR0aD0iMS44MzMzMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiNGNzY4MDgiLz4KPHBhdGggaWQ9IlNoYXBlXzIiIGQ9Ik0xMi44MzMzIDMuNjY2NjdWNy4zMzMzM0gxNi41TTkuMTY2NjcgMTFIMTMuNzVNOS4xNjY2NyAxNC42NjY3SDEzLjc1IiBzdHJva2Utd2lkdGg9IjEuODMzMzMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjRjc2ODA4Ii8+CjwvZz4KPC9zdmc+Cg==" alt=""></span>
+        <span class="text"><b>앱 아이콘 아이디어</b><span>메모지 모서리가 접힌 모양</span></span>
+        <time>오늘</time>
+      </button>
+      <button class="row" type="button">
+        <span class="thumb" style="background:#e3f8ec"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiB2aWV3Qm94PSIwIDAgMjIgMjIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJGcmFtZSAzMiI+CjxwYXRoIGlkPSJTaGFwZSIgZD0iTTYuNDE2NjcgMy42NjY2N0gxMi44MzMzTDE2LjUgNy4zMzMzM1YxOC4zMzMzSDYuNDE2NjdWMy42NjY2N1oiIHN0cm9rZS13aWR0aD0iMS44MzMzMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMxMkExNTAiLz4KPHBhdGggaWQ9IlNoYXBlXzIiIGQ9Ik0xMi44MzMzIDMuNjY2NjdWNy4zMzMzM0gxNi41TTkuMTY2NjcgMTFIMTMuNzVNOS4xNjY2NyAxNC42NjY3SDEzLjc1IiBzdHJva2Utd2lkdGg9IjEuODMzMzMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjMTJBMTUwIi8+CjwvZz4KPC9zdmc+Cg==" alt=""></span>
+        <span class="text"><b>읽을 책</b><span>디자인 시스템 책 두 권</span></span>
+        <time>어제</time>
+      </button>
+  </section>
+  <button class="cta" type="button"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJWZWN0b3IiPgo8cGF0aCBpZD0iU2hhcGUiIGQ9Ik0xMCA0LjE2NjY3VjE1LjgzMzNNNC4xNjY2NyAxMEgxNS44MzMzIiBzdHJva2Utd2lkdGg9IjEuNjY2NjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSJ3aGl0ZSIvPgo8L2c+Cjwvc3ZnPgo=" alt=""><span>새 메모 쓰기</span></button>
+</main>
+<script>
+  const chips = document.querySelectorAll('.chip');
+  chips.forEach(c => c.addEventListener('click', () =>
+    chips.forEach(x => x.setAttribute('aria-pressed', x === c))));
+</script>
+</body>
+</html>
